@@ -1,0 +1,120 @@
+<div class="form-container">
+  <h1>Document Filler</h1>
+  <p class="subtitle">Fill in the fields below and upload your Word template to generate a filled document.</p>
+
+  <form [formGroup]="documentForm" (ngSubmit)="generate()">
+
+    <!-- Employee Name -->
+    <div class="form-group">
+      <label for="employeeName">Employee Name</label>
+      <input
+        id="employeeName"
+        type="text"
+        formControlName="employeeName"
+        placeholder="e.g. John Smith"
+      />
+      <span class="error" *ngIf="employeeName?.invalid && employeeName?.touched">
+        Employee name is required.
+      </span>
+    </div>
+
+    <!-- Department -->
+    <div class="form-group">
+      <label for="department">Department</label>
+      <input
+        id="department"
+        type="text"
+        formControlName="department"
+        placeholder="e.g. Engineering"
+      />
+      <span class="error" *ngIf="department?.invalid && department?.touched">
+        Department is required.
+      </span>
+    </div>
+
+    <!-- Position -->
+    <div class="form-group">
+      <label for="position">Position</label>
+      <input
+        id="position"
+        type="text"
+        formControlName="position"
+        placeholder="e.g. Software Developer"
+      />
+      <span class="error" *ngIf="position?.invalid && position?.touched">
+        Position is required.
+      </span>
+    </div>
+
+    <!-- Start Date -->
+    <div class="form-group">
+      <label for="startDate">Start Date</label>
+      <input
+        id="startDate"
+        type="date"
+        formControlName="startDate"
+      />
+      <span class="error" *ngIf="startDate?.invalid && startDate?.touched">
+        Start date is required.
+      </span>
+    </div>
+
+    <!-- Manager Name -->
+    <div class="form-group">
+      <label for="managerName">Manager Name</label>
+      <input
+        id="managerName"
+        type="text"
+        formControlName="managerName"
+        placeholder="e.g. Jane Doe"
+      />
+      <span class="error" *ngIf="managerName?.invalid && managerName?.touched">
+        Manager name is required.
+      </span>
+    </div>
+
+    <!-- Email -->
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input
+        id="email"
+        type="email"
+        formControlName="email"
+        placeholder="e.g. john.smith@company.com"
+      />
+      <span class="error" *ngIf="email?.invalid && email?.touched">
+        <span *ngIf="email?.errors?.['required']">Email is required.</span>
+        <span *ngIf="email?.errors?.['email']">Please enter a valid email address.</span>
+      </span>
+    </div>
+
+    <!-- File Upload -->
+    <div class="form-group">
+      <label for="docxFile">Word Template (.docx)</label>
+      <input
+        id="docxFile"
+        type="file"
+        accept=".docx"
+        (change)="onFileSelected($event)"
+      />
+      <span class="error" *ngIf="!selectedFile && documentForm.touched">
+        Please select a .docx template file.
+      </span>
+    </div>
+
+    <!-- Error Message -->
+    <div class="error-banner" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <!-- Submit Button -->
+    <button
+      type="submit"
+      class="generate-btn"
+      [disabled]="documentForm.invalid || !selectedFile || isGenerating"
+    >
+      {{ isGenerating ? 'Generating...' : 'Generate Document' }}
+    </button>
+
+  </form>
+</div>
